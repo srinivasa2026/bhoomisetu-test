@@ -1,0 +1,9 @@
+.env
+.venv/
+*.db
+__pycache__/
+uploads/*
+!uploads/.gitkeep
+private_docs/*
+!private_docs/.gitkeep
+.session_key

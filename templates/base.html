@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}BhoomiSetu · Land you can trust in Karnataka{% endblock %}</title>
+<meta name="description" content="Buy and sell farmland, plots and homes across Karnataka with reviewed listings and a local team.">
+<meta name="theme-color" content="#0f3d2e"><link rel="icon" href="/static/images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css"></head>
+<body>
+<header class="top" id="top"><div class="wrap bar">
+  <a class="brand" href="/"><img src="/static/images/logo.svg" alt="" width="40" height="40"><span>Bhoomi<em>Setu</em></span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav class="nav"><a href="/properties">Browse land</a><a href="/#how">How it works</a><a class="sellbtn" href="/post">Sell your land</a><a href="/contact">Contact</a>
+    <a class="callbtn" href="{{ tel }}">☎ {{ phone }}</a></nav>
+</div></header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="foot"><div class="wrap fgrid">
+  <div><a class="brand light" href="/"><img src="/static/images/logo.svg" alt="" width="40" height="40"><span>Bhoomi<em>Setu</em></span></a><p>The bridge between people who have land and people who need it, across Karnataka.</p></div>
+  <div><h4>Explore</h4><a href="/properties">All properties</a><a href="/post">List your property</a><a href="/contact">Talk to us</a></div>
+  <div><h4>Reach us</h4><a href="{{ tel }}">☎ {{ phone }}</a><a href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a>{% if email %}<a href="mailto:{{ email }}">{{ email }}</a>{% endif %}<a href="/admin">{{ 'Admin panel' if admin else 'Admin sign in' }}</a></div>
+</div>
+<div class="wrap flogo"><img src="/static/images/banner.png" alt="Buy, Sell, Grow Together. Your trusted real estate partner in Karnataka" loading="lazy"></div>
+<div class="wrap legal"><span>© {{ year }} BhoomiSetu</span><span>Listings are reviewed by our team but are not a guarantee of legal title. Always get documents checked by a qualified advocate before you pay.</span></div></footer>
+<div class="fab"><a class="wa" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a><a class="call" href="{{ tel }}">☎ Call</a></div>
+<script src="/static/js/app.js" defer></script>
+</body></html>

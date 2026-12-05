@@ -1,0 +1,2 @@
+<a class="card" href="/properties/{{ p.id }}"><div class="ph">{% if p.photo %}<img src="/uploads/{{ p.photo }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="ph-art"><i></i><i></i></div>{% endif %}<span class="tag">{{ p.kind }}</span></div>
+<div class="cb"><small>📍 {{ p.place }}, {{ p.district }}</small><h3>{{ p.title }}</h3><div class="cf"><b>{{ p.price|lakh }}</b><span>{{ p.area|num }} {{ p.unit }}</span></div></div></a>

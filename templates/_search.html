@@ -1,0 +1,5 @@
+<form class="search" action="/properties" method="get">
+<label>District<select name="district"><option value="">All Karnataka</option>{% for d in districts %}<option {{ 'selected' if f and f.district==d }}>{{ d }}</option>{% endfor %}</select></label>
+<label>Type<select name="kind"><option value="">Any type</option>{% for k in kinds %}<option {{ 'selected' if f and f.kind==k }}>{{ k }}</option>{% endfor %}</select></label>
+<label>Budget up to<select name="max_price">{% for v,t in [(0,'Any budget'),(2500000,'₹25 L'),(5000000,'₹50 L'),(10000000,'₹1 Cr'),(25000000,'₹2.5 Cr'),(50000000,'₹5 Cr')] %}<option value="{{ v }}" {{ 'selected' if f and f.max_price==v }}>{{ t }}</option>{% endfor %}</select></label>
+<button class="btn clay" type="submit">Search ⌕</button></form>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}{{ p.title }} · BhoomiSetu{% endblock %}{% block content %}
+<section class="wrap dgrid"><div><a class="back" href="/properties">← All properties</a>
+<div class="dph">{% if p.photo %}<img src="/uploads/{{ p.photo }}" alt="{{ p.title }}">{% else %}<div class="ph-art big"><i></i><i></i></div>{% endif %}{% if p.status!='live' %}<span class="tag warn">{{ p.status|upper }} (admin preview)</span>{% endif %}</div>
+<h1>{{ p.title }}</h1><p class="loc">📍 {{ p.place }}, {{ p.district }}</p>
+<div class="facts"><div><small>Price</small><b>{{ p.price|inr }}</b></div><div><small>Area</small><b>{{ p.area|num }} {{ p.unit }}</b></div><div><small>Type</small><b>{{ p.kind }}</b></div><div><small>Listed</small><b>{{ p.created.strftime('%d %b %Y') }}</b></div></div>
+<h2>About this property</h2><p class="desc">{{ p.description or 'The owner has not added a description yet. Enquire for details.' }}</p>
+<div class="note"><b>Before you pay:</b> ask for the RTC/Pahani, EC and sale deed, and have an advocate verify them. BhoomiSetu does not guarantee title.</div></div>
+<aside class="enq"><h2>Interested?</h2><p>Leave your number. We will call you and arrange a visit.</p>
+{% if sent %}<div class="ok"><b>Thank you!</b> We have your request and will call you shortly.</div>{% endif %}
+{% if errors %}<div class="err">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+<form method="post" action="/properties/{{ p.id }}/enquire" class="form"><input type="hidden" name="token" value="{{ token }}"><input class="hp" name="website" tabindex="-1" autocomplete="off">
+<label>Your name<input name="name" value="{{ v.name }}" required maxlength="80"></label><label>Mobile number<input name="phone" value="{{ v.phone }}" inputmode="tel" required placeholder="10-digit number"></label>
+<label>Message <small>(optional)</small><textarea name="message" rows="3" maxlength="1000">{{ v.message }}</textarea></label><button class="btn clay full">Request a call back</button></form>
+<a class="btn ghost dark full" href="{{ tel }}">☎ Or call {{ phone }}</a></aside></section>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}List your property · BhoomiSetu{% endblock %}{% block content %}
+<section class="phero"><div class="wrap"><span class="kick lt">For owners</span><h1>List your land. Reach serious buyers.</h1><p class="lead">Free to list. Send your details and documents once. Our team reviews them, then calls you.</p></div></section>
+<section class="wrap fwrap">{% if done %}<div class="ok big"><h2>Received. Thank you!</h2><p>Your listing is with our team for review. We will call you if we need anything. <a href="/">Back to home</a></p></div>{% else %}
+{% if errors %}<div class="err">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+<form class="form two-col" method="post" action="/post" enctype="multipart/form-data"><input type="hidden" name="token" value="{{ token }}"><input class="hp" name="website" tabindex="-1" autocomplete="off">
+<label class="s2">Listing title<input name="title" value="{{ v.title }}" required maxlength="140" placeholder="e.g. 2 acres red-soil land near Hunsur"></label>
+<label>District<select name="district" required><option value="">Choose</option>{% for d in districts %}<option {{ 'selected' if v.district==d }}>{{ d }}</option>{% endfor %}</select></label>
+<label>Village / area<input name="place" value="{{ v.place }}" required maxlength="100"></label>
+<label>Property type<select name="kind" required>{% for k in kinds %}<option {{ 'selected' if v.kind==k }}>{{ k }}</option>{% endfor %}</select></label>
+<label>Asking price (₹)<input name="price" value="{{ v.price }}" required inputmode="numeric" placeholder="e.g. 8500000"></label>
+<label>Area<input name="area" value="{{ v.area }}" required inputmode="decimal"></label>
+<label>Unit<select name="unit">{% for u in units %}<option {{ 'selected' if v.unit==u }}>{{ u }}</option>{% endfor %}</select></label>
+<label class="s2">Description<textarea name="description" rows="4" maxlength="2000" placeholder="Road access, water source, soil, nearby landmarks, documents available">{{ v.description }}</textarea></label>
+<label>Your name<input name="owner_name" value="{{ v.owner_name }}" required maxlength="80"></label><label>Your mobile<input name="owner_phone" value="{{ v.owner_phone }}" inputmode="tel" required></label>
+<label class="s2">Your full address <small>(village, taluk, district, PIN)</small><textarea name="owner_address" rows="2" maxlength="300" required>{{ v.owner_address }}</textarea></label>
+<label class="s2">Land photo <small>(JPG/PNG, up to 6 MB)</small><input type="file" name="photo" accept="image/*"></label>
+<div class="s2 docbox"><h3>Upload your documents <small>(optional, but speeds up approval)</small></h3><p class="fine">PDF, JPG or PNG, up to 8 MB each. Documents are <b>private</b>: only the BhoomiSetu team can open them. They are never shown on the website.</p>
+<div class="docgrid"><label>RTC / Pahani<input type="file" name="doc_rtc" accept=".pdf,image/*"></label><label>Encumbrance Certificate (EC)<input type="file" name="doc_ec" accept=".pdf,image/*"></label><label>Sale deed / Khata<input type="file" name="doc_deed" accept=".pdf,image/*"></label><label>Owner ID proof<input type="file" name="doc_id" accept=".pdf,image/*"></label></div></div>
+<p class="s2 fine">Your phone number and address are never shown publicly. We call you first before sharing anything with a buyer.</p><button class="btn clay s2">Submit for review</button></form>{% endif %}</section>{% endblock %}

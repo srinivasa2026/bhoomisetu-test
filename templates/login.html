@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Admin sign in{% endblock %}{% block content %}<section class="wrap fwrap narrow"><h1>Admin sign in</h1>{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form class="form" method="post"><input type="hidden" name="token" value="{{ token }}"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn clay">Sign in</button></form></section>{% endblock %}
